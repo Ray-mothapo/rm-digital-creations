@@ -1,0 +1,878 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <meta name="theme-color" content="#0a4f91" />
+  <meta name="description" content="RM Digital Creations offers mobile app developer and web development in Limpopo, South Africa. Get responsive websites & Android apps tailored for your brand." />
+  <meta name="keywords" content="Web Development, Mobile App, Android, Firebase, Java, RM Digital Creations, Limpopo" />
+  <title>RM Digital Creations | Mobile App & Web Development</title>
+
+  <!-- Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    /* -------------------------
+       BASE THEME + LAYOUT
+       ------------------------- */
+    :root{
+      --brand-start:#0a4f91;
+      --brand-mid:#0b6b86;
+      --brand-end:#166f7a;
+      --accent:#1aa4c0;
+      --muted:#6b7280;
+      --bg-light:#f4f7fb;
+      --card:#ffffff;
+      --text:#0f1720;
+      --glass: rgba(255,255,255,0.06);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      font-family:'Poppins', Arial, sans-serif;
+      margin:0;padding:0;
+      background: linear-gradient(180deg,var(--bg-light), #ffffff);
+      color:var(--text);
+      -webkit-font-smoothing:antialiased;
+      transition: background-color .35s ease, color .35s ease;
+      line-height:1.5;
+    }
+    img{max-width:100%;display:block}
+
+    /* LOADER */
+    #loader{
+      position:fixed;left:0;top:0;width:100%;height:100%;
+      display:flex;flex-direction:column;align-items:center;justify-content:center;
+      background:linear-gradient(135deg,var(--brand-start),var(--brand-end));
+      color:#fff;z-index:9999;font-weight:700;
+    }
+    #loader .dots{display:flex;gap:8px;margin-top:10px}
+    #loader .dots span{width:10px;height:10px;border-radius:50%;background:#fff;opacity:.6;animation:jump 1s infinite}
+    #loader .dots span:nth-child(2){animation-delay:.2s}
+    #loader .dots span:nth-child(3){animation-delay:.2s}
+    @keyframes jump{0%{transform:translateY(0)}50%{transform:translateY(-6px)}100%{transform:translateY(0)}}
+
+    /* HEADER */
+    header{
+      background: linear-gradient(90deg,var(--brand-start),var(--brand-mid));
+      color:#fff;padding:1.0rem 1rem;position:sticky;top:0;z-index:999;
+      display:flex;align-items:center;justify-content:space-between;gap:12px;
+      box-shadow:0 6px 18px rgba(11,22,60,0.08);
+    }
+    .brand-left{display:flex;align-items:center;gap:12px}
+    .logo{width:64px;height:64px;object-fit:cover;border-radius:12px;background:var(--glass);padding:6px}
+    .brand-title{font-weight:700;letter-spacing:0.6px}
+    nav{display:flex;gap:1rem;align-items:center}
+    nav a{color:#fff;text-decoration:none;font-weight:600;padding:6px 8px;border-radius:6px}
+    nav a:hover{background:rgba(255,255,255,0.06)}
+    .nav-right{display:flex;align-items:center;gap:10px}
+
+    /* HAMBURGER (mobile) */
+    .hamburger{display:none;font-size:22px;cursor:pointer;background:transparent;border:none;color:#fff;padding:6px}
+    @media (max-width:900px){
+      nav{display:none;position:absolute;top:74px;right:10px;background:linear-gradient(180deg,var(--brand-mid),var(--brand-end));padding:12px;border-radius:10px;flex-direction:column;gap:8px}
+      nav.show{display:flex}
+      .hamburger{display:block}
+    }
+
+    /* HERO */
+    .hero{max-width:1200px;margin:1rem auto 0;display:flex;gap:1rem;align-items:center;padding:1rem}
+    .hero-left{flex:1}
+    .hero-right{flex:0 0 220px;text-align:right}
+    .hero h1{font-size:1.8rem;margin:0;color:#fff}
+    .hero p{margin:.5rem 0;color:rgba(255,255,255,0.92)}
+    .btn-primary{background:linear-gradient(90deg,var(--brand-end),var(--brand-start));color:#fff;border:none;padding:.65rem 1.05rem;border-radius:10px;font-weight:600;cursor:pointer;box-shadow:0 8px 22px rgba(11,22,60,0.12)}
+    .btn-primary:hover{transform:translateY(-3px);transition:.14s}
+    .btn-outline{background:transparent;color:#fff;padding:.5rem .9rem;border-radius:8px;border:1px solid rgba(255,255,255,0.12);cursor:pointer}
+
+    /* SECTIONS */
+    section{padding:2rem 1rem;max-width:1100px;margin:auto}
+    h2{margin:0 0 .6rem 0;color:var(--brand-start)}
+    p{color:var(--muted)}
+
+    .flex{display:flex;gap:1rem;flex-wrap:wrap}
+    .card{flex:1 1 calc(48% - 1rem);background:var(--card);padding:1rem;border-radius:10px;box-shadow:0 6px 18px rgba(11,22,60,0.06);min-width:220px;transition:transform .18s,box-shadow .18s}
+    .card:hover{transform:translateY(-6px);box-shadow:0 12px 36px rgba(11,22,60,0.12)}
+    .muted{color:var(--muted)}
+
+    input,textarea,select{width:100%;padding:.7rem;border-radius:8px;border:1px solid #e6e6e6;font-family:inherit;margin-bottom:.8rem}
+    button.animated{background:var(--brand-start);color:#fff;border:none;padding:.7rem 1rem;border-radius:8px;cursor:pointer}
+    button.animated:hover{opacity:.95;transform:translateY(-2px)}
+
+    /* SLIDESHOW */
+    .slideshow-container{position:relative;overflow:hidden;border-radius:12px}
+    .slides{display:none;width:100%;height:420px;object-fit:cover}
+    .slide-controls{display:flex;gap:8px;align-items:center;justify-content:center;margin-top:8px}
+    .dot{width:10px;height:10px;border-radius:50%;background:#e6eef9;opacity:.5;cursor:pointer}
+    .dot.active{background:var(--brand-start);opacity:1}
+
+    /* GALLERY GRID + MODAL */
+    .gallery-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-top:12px}
+    .gallery-grid img{width:100%;height:140px;object-fit:cover;border-radius:8px;cursor:pointer;transition:transform .2s}
+    .gallery-grid img:hover{transform:scale(1.03)}
+    .modal{display:none;position:fixed;left:0;top:0;width:100%;height:100%;background:rgba(0,0,0,0.55);align-items:center;justify-content:center;z-index:2000;padding:1rem}
+    .modal-content{background:#fff;padding:20px;border-radius:12px;width:100%;max-width:900px;box-shadow:0 12px 40px rgba(0,0,0,0.2)}
+    .close{float:right;font-size:26px;cursor:pointer;color:var(--muted)}
+
+    /* COUNTERS */
+    .counter{font-size:1.6rem;font-weight:700;color:var(--brand-mid)}
+
+    /* TYPES (new section) */
+    #types{background:#eef5ff;border-radius:14px;padding:1.2rem}
+    .type-box{flex:1 1 calc(33% - 1rem);background:#fff;padding:1rem;border-radius:10px;box-shadow:0 4px 10px rgba(0,0,0,.05)}
+    .type-box h3{margin-top:0}
+    @media(max-width:900px){ .type-box{flex:1 1 100%} }
+
+    /* PRICING */
+    .pricing-container{display:flex;gap:1rem;flex-wrap:wrap;margin-top:12px}
+    .pricing-card{flex:1 1 calc(33% - 1rem);background:#fff;padding:1.2rem;border-radius:10px;text-align:center;box-shadow:0 6px 22px rgba(11,22,60,0.06)}
+    .pricing-card.popular{border:2px solid var(--brand-start);transform:scale(1.02)}
+    .pricing-card strong{display:block;font-size:1.6rem;margin:8px 0}
+    .pricing-card .btn{background:var(--brand-start);color:#fff;padding:.6rem 1rem;border-radius:8px;border:none;cursor:pointer}
+
+    @media(max-width:900px){ .pricing-card{flex:1 1 100%} }
+
+    /* TESTIMONIALS */
+    .testimonial-container{display:flex;gap:1rem;flex-wrap:wrap;margin-top:12px}
+    .testimonial-card{flex:1 1 calc(33% - 1rem);background:#fff;padding:1rem;border-radius:10px;box-shadow:0 6px 18px rgba(11,22,60,0.06);font-style:italic}
+    @media(max-width:900px){ .testimonial-card{flex:1 1 100%} }
+
+    /* CTA + modal forms */
+    .cta{display:flex;justify-content:center;margin:1.5rem 0}
+    .modal form input,.modal form textarea{width:100%;padding:.6rem;margin:.4rem 0;border-radius:8px;border:1px solid #ddd}
+    .modal form button{background:var(--brand-mid);color:#fff;padding:.6rem 1rem;border-radius:8px;border:none;cursor:pointer}
+
+    /* FOOTER */
+    footer{padding:1.2rem;text-align:center;background:linear-gradient(90deg,var(--brand-mid),var(--brand-end));color:#fff;margin-top:1rem}
+
+    /* FLOATING BUTTONS */
+    #backToTop{position:fixed;right:20px;bottom:20px;background:var(--brand-start);color:#fff;border:none;padding:.6rem 1rem;border-radius:8px;display:none;cursor:pointer;z-index:999}
+    .floating-whatsapp{position:fixed;right:20px;bottom:90px;background:#25d366;color:#fff;border-radius:50%;width:56px;height:56px;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 26px rgba(11,22,60,0.14);z-index:999}
+    .floating-ai{position:fixed;right:20px;bottom:150px;background:linear-gradient(90deg,var(--brand-end),var(--brand-start));color:#fff;border-radius:50%;width:56px;height:56px;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 26px rgba(11,22,60,0.14);z-index:999;cursor:pointer}
+
+    /* DARK MODE */
+    body.dark-mode{background:#07101a;color:#e6eef9}
+    body.dark-mode header{background:linear-gradient(90deg,#042739,#072e3a)}
+    body.dark-mode .card, body.dark-mode .pricing-card, body.dark-mode .testimonial-card{background:#0f1720;color:#e6eef9;box-shadow:0 6px 18px rgba(0,0,0,0.6)}
+    body.dark-mode input, body.dark-mode textarea, body.dark-mode select{background:#0b1115;border:1px solid #223244;color:#e6eef9}
+    body.dark-mode .modal-content{background:#0f1720;color:#e6eef9}
+    body.dark-mode .slides{filter:brightness(.9)}
+
+    /* small utilities */
+    .sr-only{position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden}
+    a.button-link{display:inline-flex;align-items:center;gap:.5rem;text-decoration:none}
+    @media (max-width:900px){
+      .hero{flex-direction:column;text-align:center}
+      .hero-right{text-align:center}
+      .slides{height:260px}
+      .card{flex:1 1 100%}
+      nav{gap:.5rem}
+    }
+  </style>
+</head>
+<body>
+  <!-- Loading screen -->
+  <div id="loader" role="status" aria-live="polite">
+    Loading RM Digital Creations...
+    <div class="dots" aria-hidden="true"><span></span><span></span><span></span></div>
+  </div>
+
+  <!-- HEADER -->
+  <header>
+    <div class="brand-left">
+      <img src="img/ChatGPT Image Jun 18, 2025, 01_25_45 PM.png" alt="RM Digital Creations Logo" class="logo" loading="lazy">
+      <div>
+        <div class="brand-title">RM DIGITAL CREATIONS</div>
+        <div style="font-size:12px;color:rgba(255,255,255,0.87)">Mobile Apps • Web • UI/UX</div>
+      </div>
+    </div>
+
+    <div class="nav-right">
+      <button class="hamburger" aria-label="Open menu" id="hamburgerBtn"><i class="fa-solid fa-bars"></i></button>
+
+      <nav id="mainNav" aria-label="Main navigation">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#types">Types</a>
+        <a href="#services">Services</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div style="display:flex;gap:8px;align-items:center;margin-left:8px">
+        
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <div class="hero" role="region" aria-label="Introduction">
+    <div class="hero-left">
+      <h1>Turning ideas into digital products — <span style="display:inline-block;padding:.25rem .6rem;border-radius:999px;background:#f1f6ff;color:var(--brand-start);font-weight:700;font-size:.95rem">Mobile • Web • UI/UX</span></h1>
+      <p style="color:rgba(255,255,255,0.92);margin-top:.6rem">Certified Mobile App & Web Developer based in Limpopo. I build Android apps with Firebase, responsive websites, and business-ready digital products.</p>
+      <div style="margin-top:10px">
+        <button class="btn-primary" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Get a Free Quote</button>
+        <button class="btn-outline" style="margin-left:8px" onclick="openBookingModal()">Book a Call</button>
+      </div>
+
+      <div style="margin-top:12px" class="socials" aria-hidden="false">
+        <a href="https://facebook.com/peaz_17" target="_blank" title="Facebook" aria-label="Facebook"><i class="fa-brands fa-facebook" style="color:#fff"></i></a>
+        <a href="https://wa.me/27636160617" target="_blank" title="WhatsApp" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp" style="color:#25d366"></i></a>
+        <a href="https://www.tiktok.com/@peaz_17" target="_blank" title="TikTok" aria-label="TikTok"><i class="fa-brands fa-tiktok" style="color:#fff"></i></a>
+        <a href="mailto:rmdigitalcreations17@gmail.com" title="Email" aria-label="Email"><i class="fa-solid fa-envelope" style="color:#fff"></i></a>
+      </div>
+    </div>
+
+    <div class="hero-right" aria-hidden="true">
+      <div style="background:var(--glass);padding:12px;border-radius:10px;display:inline-block;color:#fff">
+        <div><strong>Projects:</strong> <span id="miniProjects">12</span></div>
+        <div><strong>Apps:</strong> <span id="miniApps">8</span></div>
+        <div style="margin-top:6px"><small>Based in Limpopo • Remote available</small></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section id="about" aria-labelledby="about-title">
+    <h2 id="about-title">About Me</h2>
+    <p>I'm Raymond Mothapo, a certified Mobile App Developer & Web Developer based in Limpopo, South Africa. I build mobile apps and responsive websites using HTML, CSS, JavaScript, Java, Firebase, and Android Studio.</p>
+    <div style="margin-top:12px" class="flex">
+      <div class="card" style="flex:0 0 auto;padding:.6rem .9rem">
+        <strong>Tech Stack</strong>
+        <div class="muted">HTML • CSS • JavaScript • Java • Firebase • Android Studio</div>
+      </div>
+      <div class="card" style="flex:0 0 auto;padding:.6rem .9rem">
+        <strong>Services</strong>
+        <div class="muted">PWA • SEO • Hosting • Maintenance</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects" aria-labelledby="projects-title">
+    <h2 id="projects-title">Projects</h2>
+
+    <!-- Slideshow -->
+    <div class="slideshow-container" id="slideshow" aria-live="polite">
+      <img class="slides" src="https://via.placeholder.com/1200x420?text=Android+App+Preview" alt="Android app preview" loading="lazy">
+      <img class="slides" src="https://via.placeholder.com/1200x420?text=Landing+Page+Preview" alt="Web landing page" loading="lazy">
+      <img class="slides" src="https://via.placeholder.com/1200x420?text=Portfolio+Preview" alt="Portfolio website preview" loading="lazy">
+    </div>
+    <div class="slide-controls" id="slideControls" aria-hidden="true"></div>
+
+    <div style="margin-top:12px" class="flex">
+      <div style="flex:1 1 300px" class="card"><h3>Web Portfolio</h3><p>Responsive portfolios, landing pages, and web solutions. <a href="#" onclick="openExternal('https://yourwebsite.com/portfolio1')">View</a></p></div>
+      <div style="flex:1 1 300px" class="card"><h3>Android Apps</h3><p>Android apps using Java, Firebase, and clean UI principles. <a href="#" onclick="openExternal('https://play.google.com')">Play Store</a></p></div>
+    </div>
+  </section>
+
+  <!-- TYPES: All types of websites & apps -->
+  <section id="types" aria-labelledby="types-title">
+    <h2 id="types-title">What We Build — Websites & Apps</h2>
+    <p class="muted">Below are the most requested project types we deliver — fully custom, secure, and optimized for performance.</p>
+
+    <div class="flex" style="margin-top:12px">
+      <div class="type-box">
+        <h3>Business Portfolio Websites</h3>
+        <p>Showcase services, team, and past work with a modern responsive design and contact forms.</p>
+        <small class="muted">Best for freelancers, agencies & professionals</small>
+      </div>
+
+      <div class="type-box">
+        <h3>Online Shops (E-Commerce)</h3>
+        <p>Product catalogs, carts, secure checkout, payment gateway integration and order management.</p>
+        <small class="muted">WooCommerce / Stripe / PayFast / Custom solutions</small>
+      </div>
+
+      <div class="type-box">
+        <h3>School Management Systems</h3>
+        <p>Attendance, student results, teacher portal, parent notifications, timetable and reports.</p>
+        <small class="muted">Android apps + admin dashboards</small>
+      </div>
+
+      <div class="type-box">
+        <h3>Booking & Scheduling Platforms</h3>
+        <p>Appointments, calendar integration, email/SMS confirmations and payment options.</p>
+        <small class="muted">Great for salons, clinics, consultants</small>
+      </div>
+
+      <div class="type-box">
+        <h3>Restaurant Menu & Ordering Apps</h3>
+        <p>Digital menus, table/QR ordering, cart, orders sent to kitchen and status updates.</p>
+        <small class="muted">Improve customer speed & reduce paper menus</small>
+      </div>
+
+      <div class="type-box">
+        <h3>Company Dashboards & Admin Tools</h3>
+        <p>Data visualizations, reports, user management, CRM-like features and integrations.</p>
+        <small class="muted">Help teams make data-driven decisions</small>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services" aria-labelledby="services-title">
+    <h2 id="services-title">Services</h2>
+    <div class="flex">
+      <div class="card"><h3>App Design</h3><p>User-centric UI Mockups with prototyping.</p></div>
+      <div class="card"><h3>Web Development</h3><p>Digital portfolios, landing pages, and CMS sites</p></div>
+      <div class="card"><h3>Bug Fixing</h3><p>Enhancements & Debugging</p></div>
+      <div class="card"><h3>SEO & Analytics</h3><p>Improve visibility & conversions</p></div>
+      <div class="card"><h3>PWA & Hosting</h3><p>Offline-capable apps & reliable hosting</p></div>
+    </div>
+
+    <div style="margin-top:12px">
+      <button class="animated" onclick="document.getElementById('modal').style.display='flex'">View More</button>
+      <label style="margin-left:16px">Dark Mode <input type="checkbox" id="darkmode" onchange="toggleDarkMode()" style="margin-left:6px"/></label>
+    </div>
+  </section>
+
+  <!-- PRICING PACKAGES -->
+  <section id="pricing" aria-labelledby="pricing-title">
+    <h2 id="pricing-title">Pricing Packages</h2>
+    <div class="pricing-container">
+      <div class="pricing-card">
+        <h3>Starter</h3>
+        <p>Landing Page / Portfolio</p>
+        <button class="btn" onclick="startPackage('Starter')">Select</button>
+      </div>
+      <div class="pricing-card popular">
+        <h3>Business</h3>
+        <p>Business Website + Contact Form</p>
+        <button class="btn" onclick="startPackage('Business')">Select</button>
+      </div>
+      <div class="pricing-card">
+        <h3>Premium</h3>
+        <p>Full Website + Admin Panel</p>
+        <button class="btn" onclick="startPackage('Premium')">Select</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section id="testimonials" aria-labelledby="testimonials-title">
+    <h2 id="testimonials-title">Happy Clients</h2>
+    <div class="testimonial-container">
+      <div class="testimonial-card">“Fast delivery & stunning design!” — Lunga</div>
+      <div class="testimonial-card">“My business website doubled sales.” — Thabo</div>
+      <div class="testimonial-card">“Professional and affordable.” — Kelly</div>
+    </div>
+  </section>
+
+  <!-- SKILLS & COUNTERS -->
+  <section id="skills" aria-labelledby="skills-title">
+    <h2 id="skills-title">Skills & Experience</h2>
+    <div class="flex">
+      <div class="card"><h3><span id="webCounter" class="counter">0</span>+</h3><p>Web Projects</p></div>
+      <div class="card"><h3><span id="appCounter" class="counter">0</span>+</h3><p>Mobile Apps</p></div>
+      <div class="card"><h3><span id="clientsCounter" class="counter">0</span>+</h3><p>Happy Clients</p></div>
+    </div>
+    <div style="margin-top:10px" class="muted">Best practices: version control, testing, clean code, accessibility checks.</div>
+  </section>
+
+  
+
+  <!-- BLOG -->
+  <section id="blog" aria-labelledby="blog-title">
+    <h2 id="blog-title">Latest Posts</h2>
+    <div class="flex">
+      <div class="card"><h3>How We Build Apps with Firebase</h3><p class="muted">Posted on August 2025 • 5 min read</p><p>Discover how we use Firebase to create fast, secure mobile apps... <a href="#" onclick="openArticle('How We Build Apps with Firebase')">Read More</a></p></div>
+      <div class="card"><h3>Top 5 Web Design Trends in 2025</h3><p class="muted">Posted on July 2025 • 4 min read</p><p>Explore the latest design principles we apply to our projects... <a href="#" onclick="openArticle('Top 5 Web Design Trends in 2025')">Read More</a></p></div>
+    </div>
+
+    <div style="margin-top:12px" class="card">
+      <h3>Join the Newsletter</h3>
+      <p class="muted">Get product launches, tips & freebies</p>
+      <form id="newsletterForm">
+        <input type="email" id="newsletterEmail" placeholder="Your email" required>
+        <button class="animated" type="submit">Subscribe</button>
+        <div id="newsletterMsg" class="muted" style="margin-top:8px"></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" aria-labelledby="contact-title">
+    <h2 id="contact-title">Contact</h2>
+    <div class="muted">Prefer WhatsApp? Click the green bubble. Or use the form below — I'll reply within 24 hours.</div>
+
+    <div style="margin-top:12px" class="card contact">
+      <form id="mainContactForm">
+        <label for="contact_name">Name</label>
+        <input id="contact_name" name="name" type="text" required>
+
+        <label for="contact_email">Email</label>
+        <input id="contact_email" name="email" type="email" required>
+
+        <label for="contact_phone">Phone (optional)</label>
+        <input id="contact_phone" name="phone" type="tel">
+
+        <label for="contact_service">Service Interested In</label>
+        <select id="contact_service" name="service">
+          <option>Website Development</option>
+          <option>Mobile App</option>
+          <option>Maintenance & Hosting</option>
+          <option>Other</option>
+        </select>
+
+        <label for="contact_message">Message</label>
+        <textarea id="contact_message" name="message" rows="5" required></textarea>
+
+        <div style="display:flex;gap:8px;align-items:center">
+          <button class="animated" type="submit">Send Message</button>
+          <div id="contactStatus" class="muted" aria-live="polite"></div>
+        </div>
+      </form>
+    </div>
+
+    <div style="margin-top:12px" class="muted">
+      <p><i class="fa-brands fa-whatsapp"></i> <a href="https://wa.me/27636160617" target="_blank">063 616 0617</a></p>
+      <p><i class="fa-brands fa-facebook"></i> <a href="https://facebook.com/peaz_17" target="_blank">Raymond Mothapo (Peaz)</a></p>
+      <p><i class="fa-brands fa-tiktok"></i> <a href="https://www.tiktok.com/@peaz_17" target="_blank">@peaz_17</a></p>
+      <p><i class="fa-solid fa-envelope"></i> <a href="mailto:rmdigitalcreations17@gmail.com">rmdigitalcreations17@gmail.com</a></p>
+      <p><i class="fa-solid fa-location-dot"></i> Limpopo, South Africa</p>
+    </div>
+  </section>
+
+  <!-- MODALS -->
+  <div id="modal" class="modal" aria-hidden="true" role="dialog" aria-label="More services">
+    <div class="modal-content">
+      <button class="close" aria-label="Close modal" onclick="document.getElementById('modal').style.display='none'">&times;</button>
+      <h3>More Services</h3>
+      <p>We also offer UI/UX Design, SEO Optimization, and full site management. Contact for packages and estimates.</p>
+    </div>
+  </div>
+
+  <div id="imageModal" class="modal" aria-hidden="true" role="dialog" aria-label="Image preview">
+    <div class="modal-content" style="max-width:900px;display:flex;flex-direction:column;gap:8px;">
+      <button class="close" aria-label="Close image preview" onclick="closeImageModal()">&times;</button>
+      <img id="imageModalImg" src="" alt="Preview" style="width:100%;border-radius:8px;object-fit:cover">
+      <div style="display:flex;justify-content:flex-end"><a id="imageDownload" href="#" download class="button-link"><i class="fa-solid fa-download"></i>&nbsp;Download</a></div>
+    </div>
+  </div>
+
+  <div id="bookingModal" class="modal" aria-hidden="true">
+    <div class="modal-content">
+      <button class="close" aria-label="Close booking" onclick="closeBookingModal()">&times;</button>
+      <h3>Book a Call with Raymond</h3>
+      <form id="bookingForm">
+        <label>Service</label>
+        <select name="service" required><option>Website Development</option><option>Mobile App</option><option>Maintenance & Hosting</option></select>
+        <label>Preferred Date & Time</label>
+        <input type="datetime-local" name="datetime" required>
+        <label>Budget (ZAR)</label>
+        <input type="number" name="budget" placeholder="e.g. 5000">
+        <div style="margin-top:8px">
+          <button class="animated" type="submit">Request Booking</button>
+          <span id="bookingStatus" class="muted" style="margin-left:12px"></span>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- START PROJECT CTA + MODAL -->
+  <div class="cta">
+    <button id="startProjectBtn" class="btn-primary">Start a Project</button>
+  </div>
+
+  <div id="projectModal" class="modal" aria-hidden="true">
+    <div class="modal-content" style="max-width:700px">
+      <button class="close" aria-label="Close start project" onclick="closeProjectModal()">&times;</button>
+      <h2>Start Your Project</h2>
+      <form id="startProjectForm">
+        <input type="text" id="sp_name" placeholder="Your Name" required>
+        <input type="email" id="sp_email" placeholder="Email" required>
+        <textarea id="sp_details" placeholder="Project Details" rows="5" required></textarea>
+        <div style="display:flex;gap:8px;align-items:center;justify-content:flex-end">
+          <button class="animated" type="submit">Submit</button>
+          <span id="startProjectStatus" class="muted"></span>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- AI Assistant placeholder modal -->
+  <div id="aiModal" class="modal" aria-hidden="true">
+    <div class="modal-content">
+      <button class="close" aria-label="Close ai" onclick="toggleAIModal(false)">&times;</button>
+      <h3>AI Assistant — RM Bot (Dialogflow)</h3>
+      <p class="muted">This connects to Dialogflow (web demo). Type your question and the bot will reply. Replace the Dialogflow agent placeholder below with your agent id.</p>
+      <div style="display:flex;gap:8px">
+        <input id="aiInput" placeholder="Ask: 'Estimate for a simple website?'" style="flex:1;padding:.6rem;border-radius:8px;border:1px solid #e6e6e6">
+        <button class="animated" onclick="sendAIFallback()">Ask</button>
+      </div>
+      <div id="aiReplies" style="margin-top:10px"></div>
+    </div>
+  </div>
+
+  <!-- Floating WhatsApp & AI buttons -->
+  <a class="floating-whatsapp" href="https://wa.me/27636160617" target="_blank" aria-label="Chat on WhatsApp" title="Chat on WhatsApp">
+    <i class="fa-brands fa-whatsapp" style="font-size:20px"></i>
+  </a>
+
+  <div class="floating-ai" onclick="toggleAIModal(true)" title="Ask RM Bot" aria-label="Open AI assistant">
+    <i class="fa-solid fa-robot"></i>
+  </div>
+
+  <button id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">Back to Top</button>
+
+  <footer>
+    <p>&copy; 2025 RM Digital Creations. All rights reserved.</p>
+    <p class="muted">Phone: 063 616 0617 • Email: rmdigitalcreations17@gmail.com</p>
+  </footer>
+
+  <!-- Dialogflow Messenger (web integration) -->
+  <script src="https://www.gstatic.com/dialogflow-console/fast/messenger/bootstrap.js?v=1" async></script>
+  <df-messenger
+    intent="WELCOME"
+    chat-title="RM Bot"
+    agent-id="DF_AGENT_ID"
+    language-code="en"
+    chat-icon="img/ChatGPT Image Jun 18, 2025, 01_25_45 PM.png"
+  ></df-messenger>
+
+  <script>
+    /* -------------------------
+       Replace placeholders:
+       - GOOGLE_SCRIPT_URL: your Google Apps Script web app URL (deployed)
+       - DF_AGENT_ID: Dialogflow agent id (in the df-messenger tag above)
+       ------------------------- */
+    const GOOGLE_SCRIPT_URL = "GOOGLE_SCRIPT_URL"; // <-- replace with your Apps Script Web App URL
+
+    // Hide loader
+    window.addEventListener('load', ()=>{ const ld = document.getElementById('loader'); if(ld) ld.style.display = 'none'; });
+
+    // Mobile nav toggle
+    const hamburgerBtn = document.getElementById('hamburgerBtn');
+    const mainNav = document.getElementById('mainNav');
+    if(hamburgerBtn){
+      hamburgerBtn.addEventListener('click', ()=> {
+        mainNav.classList.toggle('show');
+        hamburgerBtn.setAttribute('aria-expanded', mainNav.classList.contains('show'));
+      });
+    }
+
+    // Header shrink + back to top
+    window.addEventListener('scroll', ()=> {
+      const header = document.querySelector('header');
+      if(window.scrollY > 80) header.style.padding = '.6rem 1rem'; else header.style.padding = '1rem';
+      document.getElementById('backToTop').style.display = window.scrollY > 200 ? 'block' : 'none';
+    });
+
+    // Slideshow (simple)
+    let slideIndex = 0, slideTimer=null;
+    function showSlides() {
+      const slides = document.getElementsByClassName('slides');
+      if(!slides.length) return;
+      for(let i=0;i<slides.length;i++) slides[i].style.display='none';
+      slideIndex++;
+      if(slideIndex > slides.length) slideIndex = 1;
+      slides[slideIndex-1].style.display = 'block';
+      updateDots(slideIndex-1);
+      slideTimer = setTimeout(showSlides, 3500);
+    }
+    function updateDots(activeIndex=0){
+      const wrap = document.getElementById('slideControls');
+      if(!wrap) return;
+      wrap.innerHTML = '';
+      const slides = document.getElementsByClassName('slides');
+      for(let i=0;i<slides.length;i++){
+        const d = document.createElement('div');
+        d.className = 'dot' + (i===activeIndex ? ' active' : '');
+        d.onclick = (()=>{ return function(){ slideIndex = i; clearTimeout(slideTimer); showSlides(); }; })();
+        wrap.appendChild(d);
+      }
+    }
+    showSlides();
+    const slideWrap = document.getElementById('slideshow');
+    if(slideWrap){
+      slideWrap.addEventListener('mouseenter', ()=> clearTimeout(slideTimer));
+      slideWrap.addEventListener('mouseleave', ()=> { clearTimeout(slideTimer); showSlides(); });
+    }
+
+    // Counters
+    function animateCounter(id, end, interval=30){
+      const el = document.getElementById(id);
+      if(!el) return;
+      let count = 0, step = Math.max(1, Math.floor(end / (1000/interval)));
+      const t = setInterval(()=> {
+        count += step;
+        if(count >= end){ el.innerText = end; clearInterval(t); } else el.innerText = count;
+      }, interval);
+    }
+    document.addEventListener('DOMContentLoaded', ()=> {
+      animateCounter('webCounter', 12, 40);
+      animateCounter('appCounter', 8, 50);
+      animateCounter('clientsCounter', 15, 30);
+      document.getElementById('miniProjects').innerText = 12;
+      document.getElementById('miniApps').innerText = 8;
+    });
+
+    // Image modal
+    function openImageModal(src){
+      const m = document.getElementById('imageModal');
+      const img = document.getElementById('imageModalImg');
+      const dl = document.getElementById('imageDownload');
+      img.src = src;
+      dl.href = src;
+      m.style.display = 'flex';
+      m.setAttribute('aria-hidden','false');
+    }
+    function closeImageModal(){
+      const m = document.getElementById('imageModal');
+      m.style.display = 'none';
+      m.setAttribute('aria-hidden','true');
+      document.getElementById('imageModalImg').src = '';
+    }
+
+    // Modals: booking & AI & start project
+    function openBookingModal(){ const m=document.getElementById('bookingModal'); m.style.display = 'flex'; m.setAttribute('aria-hidden','false'); }
+    function closeBookingModal(){ const m=document.getElementById('bookingModal'); m.style.display = 'none'; m.setAttribute('aria-hidden','true'); }
+    function toggleAIModal(show){ const m=document.getElementById('aiModal'); if(!m) return; m.style.display = show ? 'flex' : 'none'; m.setAttribute('aria-hidden', String(!show)); if(show) document.getElementById('aiInput').focus(); }
+
+    function openProjectModal(){ const m=document.getElementById('projectModal'); m.style.display='flex'; m.setAttribute('aria-hidden','false'); }
+    function closeProjectModal(){ const m=document.getElementById('projectModal'); m.style.display='none'; m.setAttribute('aria-hidden','true'); }
+
+    document.getElementById('startProjectBtn').addEventListener('click', openProjectModal);
+    function closeProjectModal(){ document.getElementById('projectModal').style.display = 'none'; document.getElementById('projectModal').setAttribute('aria-hidden','true'); }
+    document.getElementById('projectModal').addEventListener('click', (e)=> { if(e.target === document.getElementById('projectModal')) closeProjectModal(); });
+
+    // AI fallback
+    function sendAIFallback(){
+      const q = document.getElementById('aiInput').value.trim();
+      if(!q) return;
+      const out = document.getElementById('aiReplies');
+      const el = document.createElement('div');
+      el.style.padding = '.6rem'; el.style.borderRadius = '8px'; el.style.background = '#f1f6ff'; el.style.marginTop = '8px';
+      el.innerHTML = `<strong>You:</strong> ${q}<br><strong>RM Bot:</strong> Thanks! A quick estimate: simple site from R3,000 - R6,000; small app from R7,000+. (Replace with Dialogflow/OpenAI for smarter replies.)`;
+      out.prepend(el);
+      document.getElementById('aiInput').value = '';
+    }
+
+    // Open external project link
+    function openExternal(url){ window.open(url, '_blank'); }
+
+    // Contact form -> Google Sheets (Apps Script)
+    const contactForm = document.getElementById('mainContactForm');
+    const contactStatus = document.getElementById('contactStatus');
+    if(contactForm){
+      contactForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if(!GOOGLE_SCRIPT_URL || GOOGLE_SCRIPT_URL === 'GOOGLE_SCRIPT_URL'){
+          contactStatus.innerText = 'Please configure GOOGLE_SCRIPT_URL';
+          contactStatus.style.color = 'orangered';
+          return;
+        }
+        const submitBtn = contactForm.querySelector('button[type="submit"]');
+        submitBtn.disabled = true; submitBtn.innerText = 'Sending...';
+        const payload = {
+          type: 'contact',
+          name: document.getElementById('contact_name').value,
+          email: document.getElementById('contact_email').value,
+          phone: document.getElementById('contact_phone').value || '',
+          service: document.getElementById('contact_service').value || '',
+          message: document.getElementById('contact_message').value || '',
+          timestamp: new Date().toISOString()
+        };
+        try{
+          const resp = await fetch(GOOGLE_SCRIPT_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          if(!resp.ok) throw new Error('Network response was not ok');
+          contactStatus.innerText = 'Message sent ✅ — I will reply shortly.';
+          contactStatus.style.color = 'green';
+          contactForm.reset();
+        }catch(err){
+          console.error(err);
+          contactStatus.innerText = 'Error sending message. Please try WhatsApp.';
+          contactStatus.style.color = 'orangered';
+        }finally{
+          submitBtn.disabled = false; submitBtn.innerText = 'Send Message';
+        }
+      });
+    }
+
+    // Newsletter -> Google Sheets
+    const newsForm = document.getElementById('newsletterForm'), newsMsg = document.getElementById('newsletterMsg');
+    if(newsForm){
+      newsForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const email = document.getElementById('newsletterEmail').value.trim();
+        if(!email) return newsMsg.innerText = 'Please add email';
+        if(!GOOGLE_SCRIPT_URL || GOOGLE_SCRIPT_URL === 'GOOGLE_SCRIPT_URL'){
+          newsMsg.innerText = 'Configure GOOGLE_SCRIPT_URL';
+          newsMsg.style.color = 'orangered';
+          return;
+        }
+        try{
+          const resp = await fetch(GOOGLE_SCRIPT_URL, {
+            method: 'POST',
+            headers: { 'Content-Type':'application/json' },
+            body: JSON.stringify({ type:'newsletter', email, timestamp: new Date().toISOString() })
+          });
+          if(!resp.ok) throw new Error('Network error');
+          newsMsg.innerText = 'Subscribed ✅';
+          newsMsg.style.color = 'green';
+          newsForm.reset();
+        }catch(e){
+          console.error(e); newsMsg.innerText = 'Subscription failed'; newsMsg.style.color = 'orangered';
+        }
+      });
+    }
+
+    // Booking -> Google Sheets
+    const bookingForm = document.getElementById('bookingForm'), bookingStatus = document.getElementById('bookingStatus');
+    if(bookingForm){
+      bookingForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if(!GOOGLE_SCRIPT_URL || GOOGLE_SCRIPT_URL === 'GOOGLE_SCRIPT_URL'){
+          bookingStatus.innerText = 'Configure GOOGLE_SCRIPT_URL';
+          bookingStatus.style.color = 'orangered';
+          return;
+        }
+        const btn = bookingForm.querySelector('button[type="submit"]'); btn.disabled = true; btn.innerText = 'Sending...';
+        const data = {
+          type: 'booking',
+          service: bookingForm.service.value,
+          datetime: bookingForm.datetime.value,
+          budget: bookingForm.budget.value || '',
+          timestamp: new Date().toISOString()
+        };
+        try{
+          const r = await fetch(GOOGLE_SCRIPT_URL, { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(data) });
+          if(!r.ok) throw new Error('Network');
+          bookingStatus.innerText = 'Booking request sent ✅';
+          bookingStatus.style.color = 'green';
+          bookingForm.reset();
+        }catch(err){
+          console.error(err); bookingStatus.innerText = 'Booking failed'; bookingStatus.style.color = 'orangered';
+        }finally{ btn.disabled = false; btn.innerText = 'Request Booking'; }
+      });
+    }
+
+    // Start Project form -> Google Sheets (uses same script)
+    const startProjectForm = document.getElementById('startProjectForm'), startProjectStatus = document.getElementById('startProjectStatus');
+    if(startProjectForm){
+      startProjectForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if(!GOOGLE_SCRIPT_URL || GOOGLE_SCRIPT_URL === 'GOOGLE_SCRIPT_URL'){
+          startProjectStatus.innerText = 'Configure GOOGLE_SCRIPT_URL';
+          startProjectStatus.style.color = 'orangered';
+          return;
+        }
+        const btn = startProjectForm.querySelector('button[type="submit"]'); btn.disabled = true; btn.innerText = 'Sending...';
+        const payload = {
+          type: 'start_project',
+          name: document.getElementById('sp_name').value,
+          email: document.getElementById('sp_email').value,
+          details: document.getElementById('sp_details').value,
+          timestamp: new Date().toISOString()
+        };
+        try{
+          const r = await fetch(GOOGLE_SCRIPT_URL, { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(payload) });
+          if(!r.ok) throw new Error('Network');
+          startProjectStatus.innerText = 'Request sent ✅';
+          startProjectStatus.style.color = 'green';
+          startProjectForm.reset();
+          closeProjectModal();
+        }catch(err){
+          console.error(err); startProjectStatus.innerText = 'Submit failed'; startProjectStatus.style.color = 'orangered';
+        }finally{ btn.disabled = false; btn.innerText = 'Submit'; }
+      });
+    }
+
+    // Testimonials rotation
+    (function rotateTestimonials(){
+      const items = document.querySelectorAll('.testimonial-card');
+      let idx = 0;
+      if(!items.length) return;
+      items.forEach((it,i)=> it.style.display = i===0 ? 'block' : 'none');
+      setInterval(()=>{ items.forEach((it,i)=> it.style.display = i===idx ? 'block' : 'none'); idx = (idx+1) % items.length; }, 5000);
+    })();
+
+    // Pricing selection quick-start
+    function startPackage(name){
+      openProjectModal();
+      document.getElementById('sp_details').value = `Selected package: ${name} — Please describe your requirements...`;
+    }
+
+    // Open/close helper for image modal & booking modal
+    document.addEventListener('click', (e) => {
+      // close modals when clicking outside content
+      ['imageModal','bookingModal','modal','projectModal','aiModal'].forEach(id=>{
+        const el = document.getElementById(id);
+        if(!el) return;
+        if(e.target === el) el.style.display = 'none';
+      });
+    });
+
+    // Dark mode toggle (persist)
+    function toggleDarkMode(){
+      document.body.classList.toggle('dark-mode');
+      localStorage.setItem('rmdark', document.body.classList.contains('dark-mode') ? '1' : '0');
+      const el = document.getElementById('darkmode'); if(el) el.checked = document.body.classList.contains('dark-mode');
+    }
+    if(localStorage.getItem('rmdark') === '1'){ document.body.classList.add('dark-mode'); const el = document.getElementById('darkmode'); if(el) el.checked = true; }
+
+    // Accessibility: close modals with Esc
+    document.addEventListener('keydown', (e) => { if(e.key === 'Escape'){ document.querySelectorAll('.modal').forEach(m=> m.style.display = 'none'); } });
+
+    // Register service worker via Blob (so single-file deploy works)
+    (function registerSW(){
+      if(!('serviceWorker' in navigator)) return;
+      const swCode = `
+        const CACHE_NAME = 'rm-digital-v1';
+        const urlsToCache = ['/', '/index.html', '/img/ChatGPT Image Jun 18, 2025, 01_25_45 PM.png'];
+        self.addEventListener('install', e => {
+          self.skipWaiting();
+          e.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(urlsToCache)));
+        });
+        self.addEventListener('activate', e => {
+          e.waitUntil(caches.keys().then(keys => Promise.all(keys.map(k => k !== CACHE_NAME ? caches.delete(k) : null))));
+          self.clients.claim();
+        });
+        self.addEventListener('fetch', e => {
+          if(e.request.method === 'POST'){
+            e.respondWith(fetch(e.request).catch(()=> new Response(JSON.stringify({success:false,offline:true}), {headers:{'Content-Type':'application/json'}})));
+            return;
+          }
+          e.respondWith(caches.match(e.request).then(r => r || fetch(e.request).then(response => { if(e.request.url.startsWith(self.location.origin)) caches.open(CACHE_NAME).then(c=>c.put(e.request, response.clone())); return response; }).catch(()=> caches.match('/'))));
+        });
+      `;
+      try{
+        const blob = new Blob([swCode], { type: 'application/javascript' });
+        const swUrl = URL.createObjectURL(blob);
+        navigator.serviceWorker.register(swUrl).then(()=> console.log('Service worker registered via blob')).catch((err)=> console.warn('SW register failed', err));
+      }catch(err){
+        console.warn('Service worker blob registration error', err);
+      }
+    })();
+
+    // misc helpers
+    function openArticle(name){ alert('Open article: ' + name + ' (placeholder).') }
+  </script>
+
+  <!-- Structured data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "RM Digital Creations",
+    "url": "https://yourwebsite.com",
+    "logo": "https://yourwebsite.com/img/logo.png",
+    "sameAs": [
+      "https://facebook.com/peaz_17",
+      "https://www.tiktok.com/@peaz_17"
+    ],
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "telephone": "+27-636-160-617",
+      "contactType": "customer service"
+    }
+  }
+  </script>
+</body>
+</html>
